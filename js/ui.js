@@ -17,8 +17,6 @@ const headerRoot = document.querySelector("#app-header");
 const mainRoot = document.querySelector("#app-main");
 const storageMessageEl = document.querySelector("#storage-message");
 
-let footerMounted = false;
-
 export function setStorageWarning(text) {
   updateNotification(storageMessageEl, text, Boolean(text));
 }
