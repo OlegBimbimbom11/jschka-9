@@ -1,4 +1,5 @@
 import { createHeader } from "./components/Header.js";
+import { createFooter } from "./components/Footer.js";
 import { updateNotification } from "./components/Notification.js";
 import { captureUiState, restoreUiState } from "./ui-state.js";
 import { renderCatalogPage } from "./pages/CatalogPage.js";
@@ -15,7 +16,10 @@ import { renderAnalyticsPage } from "./pages/AnalyticsPage.js";
 
 const headerRoot = document.querySelector("#app-header");
 const mainRoot = document.querySelector("#app-main");
+const footerRoot = document.querySelector("#app-footer");
 const storageMessageEl = document.querySelector("#storage-message");
+
+let footerMounted = false;
 
 export function setStorageWarning(text) {
   updateNotification(storageMessageEl, text, Boolean(text));
@@ -44,6 +48,11 @@ export function renderAppShell({
         onNavigate,
       })
     );
+  }
+
+  if (footerRoot && !footerMounted) {
+    footerRoot.replaceChildren(createFooter());
+    footerMounted = true;
   }
 }
 
