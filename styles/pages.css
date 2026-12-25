@@ -119,3 +119,10 @@
 .rank-list li {
   padding: var(--space-1) 0;
 }
+
+/* ===== Общая оболочка ===== */
+.page-footer {
+  margin-top: var(--space-4);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
