@@ -45,16 +45,16 @@ export function renderCartPage(container, {
     }
   }
 
+  const summaryNode = createCartSummary(
+    { positions, units, total, isEmpty: items.length === 0 },
+    { onCheckout: onOpenCheckout, onClear }
+  );
+
   const cartNotification = createNotification({
     id: "cart-message",
     text: cartMsg.text,
     type: cartMsg.isError ? "error" : "success",
   });
-
-  const summaryNode = createCartSummary(
-    { positions, units, total, isEmpty: items.length === 0 },
-    { onCheckout: onOpenCheckout, onClear }
-  );
 
   const checkoutNotification = createNotification({
     id: "checkout-message",
@@ -62,7 +62,7 @@ export function renderCartPage(container, {
     type: checkoutMsg.isError ? "error" : "success",
   });
 
-  container.append(heading, list, summaryNode, cartNotification, checkoutNotification);
+  const nodes = [heading, list, summaryNode];
 
   if (showGoLogin) {
     const btnLogin = createButton({
@@ -71,17 +71,25 @@ export function renderCartPage(container, {
       onClick: onGoLogin,
     });
     btnLogin.id = "btn-go-login";
-    container.appendChild(btnLogin);
+
+    const goWrap = document.createElement("div");
+    goWrap.className = "btn-group";
+    goWrap.appendChild(btnLogin);
+    nodes.push(goWrap);
   }
 
+  nodes.push(cartNotification, checkoutNotification);
+  container.append(...nodes);
+
   if (isCheckoutOpen && items.length > 0) {
-    const checkoutBlock = renderCheckoutSection({
-      items,
-      total,
-      defaultRecipient,
-      onSubmit: onSubmitCheckout,
-      onBack: onCloseCheckout,
-    });
-    container.appendChild(checkoutBlock);
+    container.appendChild(
+      renderCheckoutSection({
+        items,
+        total,
+        defaultRecipient,
+        onSubmit: onSubmitCheckout,
+        onBack: onCloseCheckout,
+      })
+    );
   }
 }
