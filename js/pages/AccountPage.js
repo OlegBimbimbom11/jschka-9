@@ -62,6 +62,7 @@ export function renderAccountPage(container, {
 
     googleContainer = document.createElement("div");
     googleContainer.id = "google-btn-container";
+    googleContainer.className = "external-auth";
 
     const googleNotification = createNotification({
       id: "google-message",
