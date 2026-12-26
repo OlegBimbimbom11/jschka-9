@@ -131,4 +131,10 @@
 .external-auth {
   max-width: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.external-auth::-webkit-scrollbar {
+  display: none;
 }
