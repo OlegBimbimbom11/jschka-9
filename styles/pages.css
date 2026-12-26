@@ -126,3 +126,9 @@
   font-size: var(--font-size-sm);
   color: var(--color-text-muted);
 }
+
+/* ===== Внешний вход ===== */
+.external-auth {
+  max-width: 100%;
+  overflow-x: auto;
+}
