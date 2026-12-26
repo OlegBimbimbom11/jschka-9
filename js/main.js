@@ -210,6 +210,7 @@ function mountGoogleButton(container) {
     theme: "filled_black",
     size: "large",
     locale: "ru",
+    width: Math.max(200, Math.min(320, container.clientWidth || 320)),
   });
 }
 
